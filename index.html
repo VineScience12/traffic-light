@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Light</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .traffic-light {
+      background-color: #333;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100px;
+    }
+    .light {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #555;
+      transition: background-color 0.3s;
+    }
+    .light.red.active { background-color: #ff0000; }
+    .light.yellow.active { background-color: #ffff00; }
+    .light.green.active { background-color: #00ff00; }
+  </style>
+</head>
+<body>
+  <h1>Traffic Light</h1>
+  <div class="traffic-light">
+    <div id="red" class="light red"></div>
+    <div id="yellow" class="light yellow"></div>
+    <div id="green" class="light green"></div>
+  </div>
+  <script>
+    const lights = {
+      red: document.getElementById('red'),
+      yellow: document.getElementById('yellow'),
+      green: document.getElementById('green')
+    };
+    let currentLight = 'red';
+
+    function switchLight() {
+      Object.values(lights).forEach(light => light.classList.remove('active'));
+      lights[currentLight].classList.add('active');
+
+      if (currentLight === 'red') {
+        setTimeout(() => { currentLight = 'green'; switchLight(); }, 4000);
+      } else if (currentLight === 'green') {
+        setTimeout(() => { currentLight = 'yellow'; switchLight(); }, 4000);
+      } else {
+        setTimeout(() => { currentLight = 'red'; switchLight(); }, 1000);
+      }
+    }
+
+    switchLight(); // Запуск цикла светофора
+  </script>
+</body>
+</html>
